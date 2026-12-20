@@ -1,0 +1,9 @@
+﻿.xv-container {
+  width: 100%;
+  max-width: var(--xv-container-max);
+  margin-inline: auto;
+  padding-inline: var(--xv-container-pad);
+}
+
+.xv-container--narrow { max-width: 720px; }
+.xv-container--wide { max-width: 1320px; }

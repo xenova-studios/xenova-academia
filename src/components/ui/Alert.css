@@ -1,0 +1,38 @@
+﻿.xv-alert {
+  padding: var(--xv-space-3) var(--xv-space-4);
+  border-radius: var(--xv-radius-md);
+  border: 1px solid var(--xv-border);
+  background-color: var(--xv-surface);
+  color: var(--xv-text);
+  font-size: var(--xv-text-sm);
+}
+
+.xv-alert__title {
+  margin: 0 0 var(--xv-space-1);
+  font-weight: var(--xv-weight-semibold);
+  font-size: var(--xv-text-sm);
+}
+
+.xv-alert__body > :last-child {
+  margin-bottom: 0;
+}
+
+.xv-alert--info {
+  border-color: rgba(90, 169, 230, 0.35);
+  background-color: rgba(90, 169, 230, 0.08);
+}
+
+.xv-alert--success {
+  border-color: rgba(62, 207, 142, 0.35);
+  background-color: rgba(62, 207, 142, 0.08);
+}
+
+.xv-alert--warning {
+  border-color: rgba(224, 184, 74, 0.35);
+  background-color: rgba(224, 184, 74, 0.08);
+}
+
+.xv-alert--danger {
+  border-color: rgba(226, 88, 88, 0.35);
+  background-color: rgba(226, 88, 88, 0.08);
+}

@@ -1,0 +1,15 @@
+﻿.xv-spinner {
+  display: inline-block;
+  border-radius: 50%;
+  border: 2px solid var(--xv-border-strong);
+  border-top-color: var(--xv-accent);
+  animation: xv-spin 700ms linear infinite;
+}
+
+.xv-spinner--sm { width: 1rem; height: 1rem; }
+.xv-spinner--md { width: 1.5rem; height: 1.5rem; }
+.xv-spinner--lg { width: 2.25rem; height: 2.25rem; }
+
+@keyframes xv-spin {
+  to { transform: rotate(360deg); }
+}

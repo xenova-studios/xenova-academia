@@ -1,0 +1,98 @@
+/* Xenova Academia — Global base styles
+   Element defaults only. Component styles live with components or in feature CSS. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--xv-bg);
+  color: var(--xv-text);
+  font-family: var(--xv-font-sans);
+  font-size: var(--xv-text-base);
+  line-height: var(--xv-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--xv-space-3);
+  font-weight: var(--xv-weight-semibold);
+  line-height: var(--xv-leading-tight);
+  color: var(--xv-text);
+}
+
+h1 { font-size: var(--xv-text-3xl); }
+h2 { font-size: var(--xv-text-2xl); }
+h3 { font-size: var(--xv-text-xl); }
+
+p {
+  margin: 0 0 var(--xv-space-4);
+}
+
+a {
+  color: var(--xv-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--xv-accent-hover);
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+
+:focus-visible {
+  outline: var(--xv-focus-outline);
+  outline-offset: var(--xv-focus-offset);
+  border-radius: var(--xv-radius-sm);
+}
+
+::selection {
+  background: var(--xv-accent-soft);
+  color: var(--xv-text);
+}
+
+/* Screen-reader-only utility (moved here from Navbar.css) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

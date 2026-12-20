@@ -1,0 +1,43 @@
+﻿.xv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xv-space-1);
+  border-radius: var(--xv-radius-full);
+  font-weight: var(--xv-weight-medium);
+  line-height: 1;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.xv-badge--sm { padding: 0.15rem 0.45rem; font-size: var(--xv-text-xs); }
+.xv-badge--md { padding: 0.25rem 0.6rem; font-size: var(--xv-text-xs); }
+
+.xv-badge--neutral {
+  background-color: var(--xv-surface-hover);
+  color: var(--xv-text-muted);
+  border-color: var(--xv-border);
+}
+
+.xv-badge--accent {
+  background-color: var(--xv-accent-soft);
+  color: var(--xv-violet-300);
+  border-color: rgba(138, 111, 240, 0.25);
+}
+
+.xv-badge--success {
+  background-color: rgba(62, 207, 142, 0.12);
+  color: var(--xv-success);
+  border-color: rgba(62, 207, 142, 0.3);
+}
+
+.xv-badge--warning {
+  background-color: rgba(224, 184, 74, 0.12);
+  color: var(--xv-warning);
+  border-color: rgba(224, 184, 74, 0.3);
+}
+
+.xv-badge--danger {
+  background-color: rgba(226, 88, 88, 0.12);
+  color: var(--xv-danger);
+  border-color: rgba(226, 88, 88, 0.3);
+}
