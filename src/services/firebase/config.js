@@ -1,5 +1,6 @@
 import { initializeApp, getApps, getApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
+import { getFirestore } from 'firebase/firestore'
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -10,7 +11,6 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 }
 
-// Fail loudly if someone forgets to configure .env.local
 const required = [
   'apiKey',
   'authDomain',
@@ -27,6 +27,6 @@ for (const key of required) {
   }
 }
 
-// Reuse existing app on hot-reload to avoid duplicate initialisation
 export const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
 export const auth = getAuth(app)
+export const db = getFirestore(app)

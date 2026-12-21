@@ -5,6 +5,7 @@ import Input from '../components/ui/Input'
 import Button from '../components/ui/Button'
 import Alert from '../components/ui/Alert'
 import useAuth from '../hooks/useAuth'
+import { getUserProfile } from '../services/firebase/users'
 import './AuthPages.css'
 
 export default function RegisterPage() {
@@ -18,6 +19,19 @@ export default function RegisterPage() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
+  async function routeAfterAuth(uid) {
+    try {
+      const profile = await getUserProfile(uid)
+      if (!profile || !profile.onboardingComplete) {
+        navigate('/onboarding', { replace: true })
+      } else {
+        navigate('/', { replace: true })
+      }
+    } catch {
+      navigate('/onboarding', { replace: true })
+    }
+  }
+
   async function onSubmit(e) {
     e.preventDefault()
     setError('')
@@ -29,8 +43,8 @@ export default function RegisterPage() {
 
     setBusy(true)
     try {
-      await register({ name: name.trim(), email: email.trim(), password })
-      navigate('/', { replace: true })
+      const u = await register({ name: name.trim(), email: email.trim(), password })
+      await routeAfterAuth(u.uid)
     } catch (err) {
       setError(mapError(err))
     } finally {
@@ -42,8 +56,8 @@ export default function RegisterPage() {
     setError('')
     setBusy(true)
     try {
-      await google()
-      navigate('/', { replace: true })
+      const u = await google()
+      await routeAfterAuth(u.uid)
     } catch (err) {
       setError(mapError(err))
     } finally {
