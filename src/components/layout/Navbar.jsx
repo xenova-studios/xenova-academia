@@ -1,11 +1,12 @@
 ﻿import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import './Navbar.css'
 
 const LINKS = [
-  { label: 'Home', href: '#' },
-  { label: 'Features', href: '#features' },
-  { label: 'Universities', href: '#universities' },
-  { label: 'Login', href: '#login' },
+  { label: 'Home', to: '/' },
+  { label: 'Features', to: '/#features' },
+  { label: 'Universities', to: '/#universities' },
+  { label: 'Login', to: '/login' },
 ]
 
 export default function Navbar() {
@@ -14,10 +15,10 @@ export default function Navbar() {
   return (
     <header className="xv-navbar">
       <div className="xv-navbar__inner">
-        <a href="#" className="xv-navbar__brand" onClick={() => setOpen(false)}>
+        <Link to="/" className="xv-navbar__brand" onClick={() => setOpen(false)}>
           <span className="xv-navbar__brand-mark" aria-hidden="true">X</span>
           <span className="xv-navbar__brand-name">Xenova Academia</span>
-        </a>
+        </Link>
 
         <button
           type="button"
@@ -37,9 +38,9 @@ export default function Navbar() {
           className={`xv-navbar__links ${open ? 'is-open' : ''}`}
         >
           {LINKS.map((l) => (
-            <a key={l.label} href={l.href} onClick={() => setOpen(false)}>
+            <Link key={l.label} to={l.to} onClick={() => setOpen(false)}>
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
       </div>

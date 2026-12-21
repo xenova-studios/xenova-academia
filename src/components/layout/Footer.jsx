@@ -1,4 +1,5 @@
-﻿import './Footer.css'
+﻿import { Link } from 'react-router-dom'
+import './Footer.css'
 
 export default function Footer() {
   return (
@@ -9,10 +10,10 @@ export default function Footer() {
         </p>
         <p className="xv-footer__tag">Learn. Prepare. Discover.</p>
         <ul className="xv-footer__links">
-          <li><a href="#">About</a></li>
-          <li><a href="#">Contact</a></li>
-          <li><a href="#">Privacy</a></li>
-          <li><a href="#">Terms</a></li>
+          <li><Link to="/#about">About</Link></li>
+          <li><Link to="/#contact">Contact</Link></li>
+          <li><Link to="/privacy">Privacy</Link></li>
+          <li><Link to="/terms">Terms</Link></li>
         </ul>
       </div>
     </footer>
