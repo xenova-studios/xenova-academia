@@ -1,0 +1,88 @@
+.xv-auth {
+  padding: clamp(2rem, 6vw, 4rem) 0;
+}
+
+.xv-auth__card {
+  background-color: var(--xv-surface);
+  border: 1px solid var(--xv-border);
+  border-radius: var(--xv-radius-lg);
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.xv-auth__head {
+  margin-bottom: var(--xv-space-5);
+}
+
+.xv-auth__head h1 {
+  margin: 0 0 var(--xv-space-2);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.xv-auth__head p {
+  margin: 0;
+  color: var(--xv-text-muted);
+  font-size: var(--xv-text-sm);
+}
+
+.xv-auth__form {
+  display: grid;
+  gap: var(--xv-space-4);
+}
+
+.xv-auth__actions {
+  display: grid;
+  gap: var(--xv-space-3);
+  margin-top: var(--xv-space-2);
+}
+
+.xv-auth__divider {
+  display: flex;
+  align-items: center;
+  gap: var(--xv-space-3);
+  color: var(--xv-text-faint);
+  font-size: var(--xv-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.xv-auth__divider::before,
+.xv-auth__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--xv-border);
+}
+
+.xv-auth__google {
+  background-color: var(--xv-bg-elevated);
+  border: 1px solid var(--xv-border);
+  color: var(--xv-text);
+}
+.xv-auth__google:not(:disabled):hover {
+  background-color: var(--xv-surface-hover);
+  border-color: var(--xv-border-strong);
+}
+
+.xv-auth__footer {
+  margin-top: var(--xv-space-5);
+  text-align: center;
+  font-size: var(--xv-text-sm);
+  color: var(--xv-text-muted);
+}
+
+.xv-auth__footer a {
+  color: var(--xv-accent);
+}
+
+.xv-auth__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--xv-space-3);
+  font-size: var(--xv-text-sm);
+}
+
+.xv-auth__row a {
+  color: var(--xv-text-muted);
+}
+.xv-auth__row a:hover { color: var(--xv-text); }

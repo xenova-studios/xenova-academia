@@ -1,0 +1,29 @@
+.xv-dashboard {
+  padding: clamp(2rem, 6vw, 4rem) 0;
+}
+
+.xv-dashboard__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--xv-space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--xv-space-6);
+}
+
+.xv-dashboard__head h1 {
+  margin: 0 0 var(--xv-space-1);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.xv-dashboard__sub {
+  margin: 0;
+  color: var(--xv-text-muted);
+  font-size: var(--xv-text-sm);
+}
+
+.xv-dashboard__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--xv-space-3);
+}
