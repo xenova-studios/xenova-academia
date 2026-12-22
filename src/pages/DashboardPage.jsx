@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Container from '../components/layout/Container'
 import Card from '../components/ui/Card'
@@ -11,7 +11,7 @@ import { subscribeUserProfile } from '../services/firebase/users'
 import './DashboardPage.css'
 
 export default function DashboardPage() {
-  const { user, logout, isEmailVerified } = useAuth()
+  const { user, isEmailVerified } = useAuth()
   const navigate = useNavigate()
 
   const [profile, setProfile] = useState(null)
@@ -25,11 +25,6 @@ export default function DashboardPage() {
     })
     return () => unsub()
   }, [user])
-
-  async function onLogout() {
-    await logout()
-    navigate('/login', { replace: true })
-  }
 
   if (loading) {
     return (
@@ -47,6 +42,12 @@ export default function DashboardPage() {
 
   const onboardingComplete = !!profile?.onboardingComplete
 
+  const strong = (profile?.strongSubjects || []).length
+  const weak = (profile?.weakSubjects || []).length
+  const subjectsCount = (profile?.subjects || []).length
+  const weekday = profile?.studyPeriods?.weekday ?? 0
+  const weekend = profile?.studyPeriods?.weekend ?? 0
+
   return (
     <main className="xv-dashboard">
       <Container>
@@ -61,9 +62,6 @@ export default function DashboardPage() {
             ) : (
               <Badge variant="warning">Email not verified</Badge>
             )}
-            <Button variant="secondary" onClick={onLogout}>
-              Sign out
-            </Button>
           </div>
         </div>
 
@@ -76,83 +74,114 @@ export default function DashboardPage() {
               You have not completed onboarding yet. Completing it unlocks a personalised
               study timetable, syllabus tracking, and university recommendations.
             </p>
-            <Link to="/onboarding">
-              <Button>Continue onboarding</Button>
-            </Link>
+            <Button onClick={() => navigate('/onboarding')}>Continue onboarding</Button>
           </Card>
         )}
 
         {onboardingComplete && (
-          <div className="xv-dashboard__grid">
-            <Card padding="lg">
-              <h2>Your profile</h2>
-              <div className="xv-dashboard__rows">
-                <div className="xv-dashboard__row">
-                  <span className="xv-dashboard__label">Educational level</span>
-                  <span>{profile.educationalLevel || '—'}</span>
+          <>
+            <div className="xv-dashboard__grid">
+              <Card padding="lg">
+                <h2>Your profile</h2>
+                <div className="xv-dashboard__rows">
+                  <div className="xv-dashboard__row">
+                    <span className="xv-dashboard__label">Educational level</span>
+                    <span>{profile.educationalLevel || '—'}</span>
+                  </div>
+                  <div className="xv-dashboard__row">
+                    <span className="xv-dashboard__label">Examination stage</span>
+                    <span>{profile.examStage || '—'}</span>
+                  </div>
+                  <div className="xv-dashboard__row">
+                    <span className="xv-dashboard__label">Intended examination</span>
+                    <span>{profile.intendedExam || '—'}</span>
+                  </div>
+                  <div className="xv-dashboard__row">
+                    <span className="xv-dashboard__label">Subjects</span>
+                    <span>{subjectsCount} selected</span>
+                  </div>
+                  <div className="xv-dashboard__row">
+                    <span className="xv-dashboard__label">Strong / Weak</span>
+                    <span>{strong} / {weak}</span>
+                  </div>
+                  <div className="xv-dashboard__row">
+                    <span className="xv-dashboard__label">Study hours (weekday / weekend)</span>
+                    <span>{weekday} / {weekend}</span>
+                  </div>
                 </div>
-                <div className="xv-dashboard__row">
-                  <span className="xv-dashboard__label">Examination stage</span>
-                  <span>{profile.examStage || '—'}</span>
+                <div style={{ marginTop: '1rem' }}>
+                  <Link to="/onboarding">
+                    <Button variant="secondary" size="sm">Edit profile</Button>
+                  </Link>
                 </div>
-                <div className="xv-dashboard__row">
-                  <span className="xv-dashboard__label">Intended examination</span>
-                  <span>{profile.intendedExam || '—'}</span>
-                </div>
-                <div className="xv-dashboard__row">
-                  <span className="xv-dashboard__label">Subjects</span>
-                  <span>{(profile.subjects || []).length} selected</span>
-                </div>
-                <div className="xv-dashboard__row">
-                  <span className="xv-dashboard__label">Strong / Weak</span>
-                  <span>{(profile.strongSubjects || []).length} / {(profile.weakSubjects || []).length}</span>
-                </div>
-                <div className="xv-dashboard__row">
-                  <span className="xv-dashboard__label">Study hours (weekday / weekend)</span>
-                  <span>
-                    {profile.studyPeriods?.weekday ?? 0} / {profile.studyPeriods?.weekend ?? 0}
-                  </span>
-                </div>
-              </div>
-              <div style={{ marginTop: '1rem' }}>
-                <Link to="/onboarding">
-                  <Button variant="secondary" size="sm">Edit profile</Button>
-                </Link>
-              </div>
-            </Card>
+              </Card>
 
-            <Card padding="lg">
-              <h2>Your goals</h2>
-              <div className="xv-dashboard__rows">
-                <div className="xv-dashboard__row">
-                  <span className="xv-dashboard__label">Intended course</span>
-                  <span>{profile.intendedCourse || 'Not set'}</span>
-                </div>
-                <div className="xv-dashboard__row">
-                  <span className="xv-dashboard__label">Preferred institutions</span>
-                  <span>
-                    {(profile.preferredInstitutions || []).length
-                      ? profile.preferredInstitutions.join(', ')
-                      : 'Not set'}
-                  </span>
-                </div>
-              </div>
-
-              <div style={{ marginTop: '1.5rem' }}>
-                <h3 style={{ fontSize: 'var(--xv-text-base)' }}>Selected subjects</h3>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                  {(profile.subjects || []).length === 0 && (
-                    <span style={{ color: 'var(--xv-text-faint)', fontSize: 'var(--xv-text-sm)' }}>
-                      No subjects selected
+              <Card padding="lg">
+                <h2>Your goals</h2>
+                <div className="xv-dashboard__rows">
+                  <div className="xv-dashboard__row">
+                    <span className="xv-dashboard__label">Intended course</span>
+                    <span>{profile.intendedCourse || 'Not set'}</span>
+                  </div>
+                  <div className="xv-dashboard__row">
+                    <span className="xv-dashboard__label">Preferred institutions</span>
+                    <span>
+                      {(profile.preferredInstitutions || []).length
+                        ? profile.preferredInstitutions.join(', ')
+                        : 'Not set'}
                     </span>
-                  )}
-                  {(profile.subjects || []).map((s) => (
-                    <Badge key={s} variant="neutral">{s}</Badge>
-                  ))}
+                  </div>
                 </div>
-              </div>
-            </Card>
-          </div>
+
+                <div style={{ marginTop: '1.5rem' }}>
+                  <h3 style={{ fontSize: 'var(--xv-text-base)' }}>Selected subjects</h3>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+                    {subjectsCount === 0 && (
+                      <span style={{ color: 'var(--xv-text-faint)', fontSize: 'var(--xv-text-sm)' }}>
+                        No subjects selected
+                      </span>
+                    )}
+                    {(profile.subjects || []).map((s) => (
+                      <Badge key={s} variant="neutral">{s}</Badge>
+                    ))}
+                  </div>
+                </div>
+              </Card>
+            </div>
+
+            <div className="xv-dashboard__grid" style={{ marginTop: '1.5rem' }}>
+              <Card padding="lg">
+                <h2>Quick actions</h2>
+                <div className="xv-dashboard__actions-grid">
+                  <Link to="/onboarding" className="xv-dashboard__action">
+                    <strong>Edit academic profile</strong>
+                    <span>Change subjects, exam goal, or study hours</span>
+                  </Link>
+                  <Link to="/#universities" className="xv-dashboard__action">
+                    <strong>University intelligence</strong>
+                    <span>Learn how the nationwide explorer works</span>
+                  </Link>
+                  <Link to="/#features" className="xv-dashboard__action">
+                    <strong>Platform features</strong>
+                    <span>See what Xenova Academia includes</span>
+                  </Link>
+                </div>
+              </Card>
+
+              <Card padding="lg">
+                <h2>Next modules</h2>
+                <p style={{ color: 'var(--xv-text-muted)', marginTop: 0 }}>
+                  These unlock as the platform is built. No fake numbers will appear before
+                  they are wired to real data.
+                </p>
+                <ul className="xv-dashboard__upcoming">
+                  <li><Badge variant="neutral">Coming soon</Badge> Study Planner — personalised timetable generator</li>
+                  <li><Badge variant="neutral">Coming soon</Badge> Syllabus Tracker — topic-by-topic progress</li>
+                  <li><Badge variant="neutral">Coming soon</Badge> University Explorer — nationwide directory</li>
+                </ul>
+              </Card>
+            </div>
+          </>
         )}
       </Container>
     </main>

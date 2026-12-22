@@ -4,36 +4,87 @@ import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import ScrollToHash from './components/layout/ScrollToHash'
 import ProtectedRoute from './components/layout/ProtectedRoute'
+import StudentLayout from './components/layout/StudentLayout'
 import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import DashboardPage from './pages/DashboardPage'
+import OnboardingPage from './pages/OnboardingPage'
 import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
 import NotFoundPage from './pages/NotFoundPage'
-import OnboardingPage from './pages/OnboardingPage'
 
 export default function App() {
   return (
     <AuthProvider>
       <BrowserRouter>
         <ScrollToHash />
-        <Navbar />
         <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+          {/* Public pages with marketing Navbar/Footer */}
           <Route
-            path="/dashboard"
+            path="/"
             element={
-              <ProtectedRoute>
-                <DashboardPage />
-              </ProtectedRoute>
+              <>
+                <Navbar />
+                <LandingPage />
+                <Footer />
+              </>
             }
           />
-                    <Route
+          <Route
+            path="/login"
+            element={
+              <>
+                <Navbar />
+                <LoginPage />
+                <Footer />
+              </>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <>
+                <Navbar />
+                <RegisterPage />
+                <Footer />
+              </>
+            }
+          />
+          <Route
+            path="/forgot-password"
+            element={
+              <>
+                <Navbar />
+                <ForgotPasswordPage />
+                <Footer />
+              </>
+            }
+          />
+          <Route
+            path="/privacy"
+            element={
+              <>
+                <Navbar />
+                <PrivacyPage />
+                <Footer />
+              </>
+            }
+          />
+          <Route
+            path="/terms"
+            element={
+              <>
+                <Navbar />
+                <TermsPage />
+                <Footer />
+              </>
+            }
+          />
+
+          {/* Onboarding (protected, no student sidebar yet — keeps first-run clean) */}
+          <Route
             path="/onboarding"
             element={
               <ProtectedRoute>
@@ -41,11 +92,29 @@ export default function App() {
               </ProtectedRoute>
             }
           />
-          <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="/terms" element={<TermsPage />} />
-          <Route path="*" element={<NotFoundPage />} />
+
+          {/* Student app shell */}
+          <Route
+            element={
+              <ProtectedRoute>
+                <StudentLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="/dashboard" element={<DashboardPage />} />
+          </Route>
+
+          <Route
+            path="*"
+            element={
+              <>
+                <Navbar />
+                <NotFoundPage />
+                <Footer />
+              </>
+            }
+          />
         </Routes>
-        <Footer />
       </BrowserRouter>
     </AuthProvider>
   )
