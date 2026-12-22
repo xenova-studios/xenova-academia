@@ -185,3 +185,10 @@
     display: none;
   }
 }
+
+.xv-student__link.is-disabled {
+  color: var(--xv-text-faint);
+  cursor: default;
+  pointer-events: none;
+  opacity: 0.6;
+}

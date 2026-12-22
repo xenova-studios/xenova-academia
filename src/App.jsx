@@ -11,6 +11,7 @@ import RegisterPage from './pages/RegisterPage'
 import ForgotPasswordPage from './pages/ForgotPasswordPage'
 import DashboardPage from './pages/DashboardPage'
 import OnboardingPage from './pages/OnboardingPage'
+import PlannerPage from './pages/PlannerPage'
 import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -21,7 +22,6 @@ export default function App() {
       <BrowserRouter>
         <ScrollToHash />
         <Routes>
-          {/* Public pages with marketing Navbar/Footer */}
           <Route
             path="/"
             element={
@@ -83,7 +83,6 @@ export default function App() {
             }
           />
 
-          {/* Onboarding (protected, no student sidebar yet — keeps first-run clean) */}
           <Route
             path="/onboarding"
             element={
@@ -93,7 +92,6 @@ export default function App() {
             }
           />
 
-          {/* Student app shell */}
           <Route
             element={
               <ProtectedRoute>
@@ -102,6 +100,7 @@ export default function App() {
             }
           >
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/planner" element={<PlannerPage />} />
           </Route>
 
           <Route

@@ -1,4 +1,4 @@
- import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import Container from '../components/layout/Container'
 import Card from '../components/ui/Card'
@@ -8,6 +8,8 @@ import Spinner from '../components/ui/Spinner'
 import EmailVerificationBanner from '../components/layout/EmailVerificationBanner'
 import useAuth from '../hooks/useAuth'
 import { subscribeUserProfile } from '../services/firebase/users'
+import { subscribeActivePlan } from '../services/firebase/studyPlans'
+import { summarizePlan } from '../features/planner/summarizePlan'
 import './DashboardPage.css'
 
 export default function DashboardPage() {
@@ -17,11 +19,30 @@ export default function DashboardPage() {
   const [profile, setProfile] = useState(null)
   const [loading, setLoading] = useState(true)
 
+  const [planSummary, setPlanSummary] = useState({
+    total: 0,
+    completed: 0,
+    missed: 0,
+    pending: 0,
+  })
+
   useEffect(() => {
     if (!user) return undefined
     const unsub = subscribeUserProfile(user.uid, (data) => {
       setProfile(data)
       setLoading(false)
+    })
+    return () => unsub()
+  }, [user])
+
+  useEffect(() => {
+    if (!user) return undefined
+    const unsub = subscribeActivePlan(user.uid, (data) => {
+      if (data?.plan) {
+        setPlanSummary(summarizePlan(data.plan))
+      } else {
+        setPlanSummary({ total: 0, completed: 0, missed: 0, pending: 0 })
+      }
     })
     return () => unsub()
   }, [user])
@@ -152,7 +173,11 @@ export default function DashboardPage() {
             <div className="xv-dashboard__grid" style={{ marginTop: '1.5rem' }}>
               <Card padding="lg">
                 <h2>Quick actions</h2>
-                <div className="xv-dashboard__actions-grid">
+                <div className="xv-dashboard__action-grid">
+                  <Link to="/planner" className="xv-dashboard__action">
+                    <strong>Open Study Planner</strong>
+                    <span>Generate or update your timetable</span>
+                  </Link>
                   <Link to="/onboarding" className="xv-dashboard__action">
                     <strong>Edit academic profile</strong>
                     <span>Change subjects, exam goal, or study hours</span>
@@ -161,21 +186,29 @@ export default function DashboardPage() {
                     <strong>University intelligence</strong>
                     <span>Learn how the nationwide explorer works</span>
                   </Link>
-                  <Link to="/#features" className="xv-dashboard__action">
-                    <strong>Platform features</strong>
-                    <span>See what Xenova Academia includes</span>
-                  </Link>
                 </div>
               </Card>
 
               <Card padding="lg">
                 <h2>Next modules</h2>
                 <p style={{ color: 'var(--xv-text-muted)', marginTop: 0 }}>
-                  These unlock as the platform is built. No fake numbers will appear before
+                  These unlock as the platform is built. No fake numbers appear before
                   they are wired to real data.
                 </p>
                 <ul className="xv-dashboard__upcoming">
-                  <li><Badge variant="neutral">Coming soon</Badge> Study Planner — personalised timetable generator</li>
+                  <li>
+                    {planSummary.total > 0 ? (
+                      <>
+                        <Badge variant="success">Active</Badge>
+                        Study Planner — {planSummary.completed} of {planSummary.total} completed
+                      </>
+                    ) : (
+                      <>
+                        <Badge variant="neutral">Not started</Badge>
+                        Study Planner — no timetable generated yet
+                      </>
+                    )}
+                  </li>
                   <li><Badge variant="neutral">Coming soon</Badge> Syllabus Tracker — topic-by-topic progress</li>
                   <li><Badge variant="neutral">Coming soon</Badge> University Explorer — nationwide directory</li>
                 </ul>

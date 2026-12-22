@@ -4,12 +4,12 @@ import useAuth from '../../hooks/useAuth'
 import './StudentLayout.css'
 
 const NAV = [
-  { label: 'Overview', to: '/dashboard', end: true },
-  { label: 'Study Planner', to: '/dashboard' },
-  { label: 'Syllabus', to: '/dashboard' },
-  { label: 'Universities', to: '/dashboard' },
-  { label: 'Saved', to: '/dashboard' },
-  { label: 'Settings', to: '/dashboard' },
+  { label: 'Overview', to: '/dashboard' },
+  { label: 'Study Planner', to: '/planner' },
+  { label: 'Syllabus', to: '/syllabus', disabled: true },
+  { label: 'Universities', to: '/universities', disabled: true },
+  { label: 'Saved', to: '/saved', disabled: true },
+  { label: 'Settings', to: '/settings', disabled: true },
 ]
 
 export default function StudentLayout() {
@@ -18,7 +18,6 @@ export default function StudentLayout() {
   const location = useLocation()
   const [open, setOpen] = useState(false)
 
-  // Close drawer on route change
   useEffect(() => {
     setOpen(false)
   }, [location.pathname])
@@ -43,19 +42,29 @@ export default function StudentLayout() {
         </div>
 
         <nav className="xv-student__nav">
-          {NAV.map((item) => (
-            <NavLink
-              key={item.label}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                `xv-student__link ${isActive ? 'is-active' : ''}`
-              }
-              onClick={() => setOpen(false)}
-            >
-              {item.label}
-            </NavLink>
-          ))}
+          {NAV.map((item) =>
+            item.disabled ? (
+              <span
+                key={item.label}
+                className="xv-student__link is-disabled"
+                aria-disabled="true"
+              >
+                {item.label}
+              </span>
+            ) : (
+              <NavLink
+                key={item.label}
+                to={item.to}
+                end
+                className={({ isActive }) =>
+                  `xv-student__link ${isActive ? 'is-active' : ''}`
+                }
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </NavLink>
+            )
+          )}
         </nav>
 
         <div className="xv-student__foot">
