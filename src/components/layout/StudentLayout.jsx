@@ -6,7 +6,7 @@ import './StudentLayout.css'
 const NAV = [
   { label: 'Overview', to: '/dashboard' },
   { label: 'Study Planner', to: '/planner' },
-  { label: 'Syllabus', to: '/syllabus', disabled: true },
+  { label: 'Syllabus', to: '/syllabus' },
   { label: 'Universities', to: '/universities', disabled: true },
   { label: 'Saved', to: '/saved', disabled: true },
   { label: 'Settings', to: '/settings', disabled: true },

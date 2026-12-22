@@ -1,0 +1,25 @@
+﻿{
+  "exam": "JAMB UTME",
+  "subjectId": "mathematics",
+  "subjectName": "Mathematics",
+  "session": "2026/2027",
+  "sourceTitle": "JAMB UTME Syllabus — Mathematics",
+  "sourceUrl": "https://jamb.gov.ng/",
+  "dateChecked": "2026-12-22",
+  "verificationStatus": "under_review",
+  "verificationNote": "Starter topic outline from public JAMB syllabus structure. Verify against the official JAMB brochure PDF before promoting to verified.",
+  "topics": [
+    { "id": "num-01", "title": "Number bases", "section": "Number and Numeration" },
+    { "id": "num-02", "title": "Indices, logarithms and surds", "section": "Number and Numeration" },
+    { "id": "num-03", "title": "Fractions, decimals, approximations and percentages", "section": "Number and Numeration" },
+    { "id": "alg-01", "title": "Polynomials and quadratic equations", "section": "Algebra" },
+    { "id": "alg-02", "title": "Sequences and series", "section": "Algebra" },
+    { "id": "alg-03", "title": "Matrices and determinants", "section": "Algebra" },
+    { "id": "geo-01", "title": "Coordinate geometry and straight lines", "section": "Geometry and Trigonometry" },
+    { "id": "geo-02", "title": "Trigonometric ratios and identities", "section": "Geometry and Trigonometry" },
+    { "id": "cal-01", "title": "Differentiation and its applications", "section": "Calculus" },
+    { "id": "cal-02", "title": "Integration and its applications", "section": "Calculus" },
+    { "id": "sta-01", "title": "Measures of central tendency and dispersion", "section": "Statistics" },
+    { "id": "sta-02", "title": "Probability", "section": "Statistics" }
+  ]
+}

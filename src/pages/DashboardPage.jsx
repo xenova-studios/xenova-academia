@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { collection, getDocs } from 'firebase/firestore'
 import Container from '../components/layout/Container'
 import Card from '../components/ui/Card'
 import Button from '../components/ui/Button'
@@ -7,6 +8,7 @@ import Badge from '../components/ui/Badge'
 import Spinner from '../components/ui/Spinner'
 import EmailVerificationBanner from '../components/layout/EmailVerificationBanner'
 import useAuth from '../hooks/useAuth'
+import { db } from '../services/firebase/config'
 import { subscribeUserProfile } from '../services/firebase/users'
 import { subscribeActivePlan } from '../services/firebase/studyPlans'
 import { summarizePlan } from '../features/planner/summarizePlan'
@@ -24,6 +26,13 @@ export default function DashboardPage() {
     completed: 0,
     missed: 0,
     pending: 0,
+  })
+
+  const [syllabusSummary, setSyllabusSummary] = useState({
+    subjectsTracked: 0,
+    topicsCompleted: 0,
+    topicsTotal: 0,
+    percent: 0,
   })
 
   useEffect(() => {
@@ -47,6 +56,62 @@ export default function DashboardPage() {
     return () => unsub()
   }, [user])
 
+  useEffect(() => {
+    let cancelled = false
+    async function loadSyllabusSummary() {
+      if (!user) return
+      try {
+        const progressSnap = await getDocs(
+          collection(db, 'users', user.uid, 'syllabus_progress')
+        )
+        if (progressSnap.empty) {
+          if (!cancelled) {
+            setSyllabusSummary({
+              subjectsTracked: 0,
+              topicsCompleted: 0,
+              topicsTotal: 0,
+              percent: 0,
+            })
+          }
+          return
+        }
+
+        const syllSnap = await getDocs(collection(db, 'syllabuses'))
+        const syllBySubject = new Map()
+        syllSnap.forEach((d) => {
+          const s = d.data()
+          if (s.subjectId) syllBySubject.set(s.subjectId, s)
+        })
+
+        let subjectsTracked = 0
+        let topicsCompleted = 0
+        let topicsTotal = 0
+
+        progressSnap.forEach((docSnap) => {
+          const p = docSnap.data()
+          const subjectId = p.subjectId || docSnap.id
+          const syll = syllBySubject.get(subjectId)
+          subjectsTracked++
+          topicsTotal += syll?.topics?.length || 0
+          const topicMap = p.topics || {}
+          for (const k of Object.keys(topicMap)) {
+            if (topicMap[k]?.status === 'completed') topicsCompleted++
+          }
+        })
+
+        const percent =
+          topicsTotal > 0 ? Math.round((topicsCompleted / topicsTotal) * 100) : 0
+        if (!cancelled) {
+          setSyllabusSummary({ subjectsTracked, topicsCompleted, topicsTotal, percent })
+        }
+      } catch (err) {
+        console.error(err)
+      }
+    }
+    loadSyllabusSummary()
+    return () => { cancelled = true }
+  }, [user, profile?.onboardingComplete])
+
   if (loading) {
     return (
       <main style={{ minHeight: '50vh', display: 'grid', placeItems: 'center' }}>
@@ -62,7 +127,6 @@ export default function DashboardPage() {
     (user?.email ? user.email.split('@')[0] : 'Student')
 
   const onboardingComplete = !!profile?.onboardingComplete
-
   const strong = (profile?.strongSubjects || []).length
   const weak = (profile?.weakSubjects || []).length
   const subjectsCount = (profile?.subjects || []).length
@@ -178,6 +242,10 @@ export default function DashboardPage() {
                     <strong>Open Study Planner</strong>
                     <span>Generate or update your timetable</span>
                   </Link>
+                  <Link to="/syllabus" className="xv-dashboard__action">
+                    <strong>Open Syllabus Tracker</strong>
+                    <span>Track topic-by-topic progress</span>
+                  </Link>
                   <Link to="/onboarding" className="xv-dashboard__action">
                     <strong>Edit academic profile</strong>
                     <span>Change subjects, exam goal, or study hours</span>
@@ -209,7 +277,21 @@ export default function DashboardPage() {
                       </>
                     )}
                   </li>
-                  <li><Badge variant="neutral">Coming soon</Badge> Syllabus Tracker — topic-by-topic progress</li>
+                  <li>
+                    {syllabusSummary.subjectsTracked > 0 ? (
+                      <>
+                        <Badge variant={syllabusSummary.percent > 0 ? 'success' : 'neutral'}>
+                          {syllabusSummary.percent}%
+                        </Badge>
+                        Syllabus Tracker — {syllabusSummary.topicsCompleted} of {syllabusSummary.topicsTotal} topics completed
+                      </>
+                    ) : (
+                      <>
+                        <Badge variant="neutral">Not started</Badge>
+                        Syllabus Tracker — no topics tracked yet
+                      </>
+                    )}
+                  </li>
                   <li><Badge variant="neutral">Coming soon</Badge> University Explorer — nationwide directory</li>
                 </ul>
               </Card>
