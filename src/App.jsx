@@ -16,6 +16,7 @@ import PrivacyPage from './pages/PrivacyPage'
 import TermsPage from './pages/TermsPage'
 import NotFoundPage from './pages/NotFoundPage'
 import SyllabusPage from './pages/SyllabusPage'
+import UniversitiesPage from './pages/UniversitiesPage'
 
 export default function App() {
   return (
@@ -24,7 +25,7 @@ export default function App() {
         <ScrollToHash />
         <Routes>
           <Route
-            path="/"
+            path="/"o
             element={
               <>
                 <Navbar />
@@ -103,6 +104,7 @@ export default function App() {
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/planner" element={<PlannerPage />} />
             <Route path="/syllabus" element={<SyllabusPage />} />
+            <Route path="/universities" element={<UniversitiesPage />} />
           </Route>
 
           <Route

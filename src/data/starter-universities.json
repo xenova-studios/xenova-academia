@@ -1,0 +1,62 @@
+[
+  {
+    "id": "university-of-lagos",
+    "name": "University of Lagos",
+    "type": "federal",
+    "state": "Lagos",
+    "city": "Akoka",
+    "website": "https://unilag.edu.ng/",
+    "sourceTitle": "NUC Nigerian University System",
+    "sourceUrl": "https://enuc.nuc.edu.ng/nus",
+    "dateChecked": "2026-12-22",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "university-of-ibadan",
+    "name": "University of Ibadan",
+    "type": "federal",
+    "state": "Oyo",
+    "city": "Ibadan",
+    "website": "https://www.ui.edu.ng/",
+    "sourceTitle": "NUC Nigerian University System",
+    "sourceUrl": "https://enuc.nuc.edu.ng/nus",
+    "dateChecked": "2026-12-22",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "ahmadu-bello-university",
+    "name": "Ahmadu Bello University",
+    "type": "federal",
+    "state": "Kaduna",
+    "city": "Zaria",
+    "website": "https://abu.edu.ng/",
+    "sourceTitle": "NUC Nigerian University System",
+    "sourceUrl": "https://enuc.nuc.edu.ng/nus",
+    "dateChecked": "2026-12-22",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "lagos-state-university",
+    "name": "Lagos State University",
+    "type": "state",
+    "state": "Lagos",
+    "city": "Ojo",
+    "website": "https://lasu.edu.ng/",
+    "sourceTitle": "NUC Nigerian University System",
+    "sourceUrl": "https://enuc.nuc.edu.ng/nus",
+    "dateChecked": "2026-12-22",
+    "verificationStatus": "verified"
+  },
+  {
+    "id": "covenant-university",
+    "name": "Covenant University",
+    "type": "private",
+    "state": "Ogun",
+    "city": "Ota",
+    "website": "https://www.covenantuniversity.edu.ng/",
+    "sourceTitle": "NUC Nigerian University System",
+    "sourceUrl": "https://enuc.nuc.edu.ng/nus",
+    "dateChecked": "2026-12-22",
+    "verificationStatus": "verified"
+  }
+]
